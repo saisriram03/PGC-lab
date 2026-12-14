@@ -1,0 +1,134 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.4.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+=== nvcc --version ===
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2024 NVIDIA Corporation
+Built on Thu_Mar_28_02:18:24_PDT_2024
+Cuda compilation tools, release 12.4, V12.4.131
+Build cuda_12.4.r12.4/compiler.34097967_0
+
+=== Compiling exp6.cu (-O2 -arch=sm_89) ===
+Compilation succeeded!
+
+================ DEFAULT RUN 1 (4096, 1024) ================
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (compute capability 8.9)
+
+=== PART A: Matrix transpose (N = 4096) ===
+Uncoalesced :    1.920 ms |    69.9 GB/s | PASS
+Coalesced   :    0.892 ms |   150.5 GB/s | PASS
+Speedup (uncoalesced / coalesced) = 2.15x
+
+=== PART B: Naive matrix multiplication (N = 1024) ===
+Naive matmul:    3.181 ms |   675.1 GFLOPS | PASS
+
+=== SUMMARY ===
+Transpose uncoalesced : 1.920 ms
+Transpose coalesced   : 0.892 ms
+Naive matmul          : 3.181 ms
+
+================ DEFAULT RUN 2 (4096, 1024) ================
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (compute capability 8.9)
+
+=== PART A: Matrix transpose (N = 4096) ===
+Uncoalesced :    1.904 ms |    70.5 GB/s | PASS
+Coalesced   :    0.891 ms |   150.6 GB/s | PASS
+Speedup (uncoalesced / coalesced) = 2.14x
+
+=== PART B: Naive matrix multiplication (N = 1024) ===
+Naive matmul:    3.191 ms |   672.9 GFLOPS | PASS
+
+=== SUMMARY ===
+Transpose uncoalesced : 1.904 ms
+Transpose coalesced   : 0.891 ms
+Naive matmul          : 3.191 ms
+
+================ DEFAULT RUN 3 (4096, 1024) ================
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (compute capability 8.9)
+
+=== PART A: Matrix transpose (N = 4096) ===
+Uncoalesced :    1.902 ms |    70.6 GB/s | PASS
+Coalesced   :    0.890 ms |   150.8 GB/s | PASS
+Speedup (uncoalesced / coalesced) = 2.14x
+
+=== PART B: Naive matrix multiplication (N = 1024) ===
+Naive matmul:    3.181 ms |   675.2 GFLOPS | PASS
+
+=== SUMMARY ===
+Transpose uncoalesced : 1.902 ms
+Transpose coalesced   : 0.890 ms
+Naive matmul          : 3.181 ms
+
+================ SCALING SWEEP ================
+--- Size: NT=1024, NM=256 ---
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (compute capability 8.9)
+
+=== PART A: Matrix transpose (N = 1024) ===
+Uncoalesced :    0.119 ms |    70.7 GB/s | PASS
+Coalesced   :    0.025 ms |   335.1 GB/s | PASS
+Speedup (uncoalesced / coalesced) = 4.74x
+
+=== PART B: Naive matrix multiplication (N = 256) ===
+Naive matmul:    0.056 ms |   595.8 GFLOPS | PASS
+
+=== SUMMARY ===
+Transpose uncoalesced : 0.119 ms
+Transpose coalesced   : 0.025 ms
+Naive matmul          : 0.056 ms
+--- Size: NT=2048, NM=512 ---
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (compute capability 8.9)
+
+=== PART A: Matrix transpose (N = 2048) ===
+Uncoalesced :    0.479 ms |    70.0 GB/s | PASS
+Coalesced   :    0.217 ms |   154.3 GB/s | PASS
+Speedup (uncoalesced / coalesced) = 2.20x
+
+=== PART B: Naive matrix multiplication (N = 512) ===
+Naive matmul:    0.408 ms |   658.0 GFLOPS | PASS
+
+=== SUMMARY ===
+Transpose uncoalesced : 0.479 ms
+Transpose coalesced   : 0.217 ms
+Naive matmul          : 0.408 ms
+--- Size: NT=4096, NM=1024 ---
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (compute capability 8.9)
+
+=== PART A: Matrix transpose (N = 4096) ===
+Uncoalesced :    1.902 ms |    70.6 GB/s | PASS
+Coalesced   :    0.890 ms |   150.8 GB/s | PASS
+Speedup (uncoalesced / coalesced) = 2.14x
+
+=== PART B: Naive matrix multiplication (N = 1024) ===
+Naive matmul:    3.190 ms |   673.2 GFLOPS | PASS
+
+=== SUMMARY ===
+Transpose uncoalesced : 1.902 ms
+Transpose coalesced   : 0.890 ms
+Naive matmul          : 3.190 ms
+--- Size: NT=8192, NM=2048 ---
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (compute capability 8.9)
+
+=== PART A: Matrix transpose (N = 8192) ===
+Uncoalesced :    7.330 ms |    73.2 GB/s | PASS
+Coalesced   :    3.813 ms |   140.8 GB/s | PASS
+Speedup (uncoalesced / coalesced) = 1.92x
+
+=== PART B: Naive matrix multiplication (N = 2048) ===
+Naive matmul:   22.479 ms |   764.3 GFLOPS | PASS
+
+=== SUMMARY ===
+Transpose uncoalesced : 7.330 ms
+Transpose coalesced   : 3.813 ms
+Naive matmul          : 22.479 ms
